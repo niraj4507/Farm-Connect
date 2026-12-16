@@ -37,8 +37,8 @@ export default function About() {
             [Leaf, 'Our vision', 'A Nepal where every household can eat fresh, local food at a fair price.'],
             [Handshake, 'Our promise', 'Verified farms, transparent prices, and honest information at every step.'],
           ] as [LucideIcon, string, string][]).map(([Icon, t, b]) => (
-            <div key={t} className="card p-6 text-center">
-              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary-700 text-white"><Icon size={22} /></span>
+            <div key={t} className="card about-value-card p-6 text-center">
+              <span className="about-value-icon mx-auto flex h-12 w-12 items-center justify-center rounded-xl"><Icon size={22} /></span>
               <h3 className="mt-4 font-semibold text-gray-900">{t}</h3>
               <p className="mt-1.5 text-sm text-gray-500">{b}</p>
             </div>
@@ -51,9 +51,9 @@ export default function About() {
           <SectionHeading eyebrow="Coverage" title="Serving all seven provinces" />
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
             {['Koshi', 'Madhesh', 'Bagmati', 'Gandaki', 'Lumbini', 'Karnali', 'Sudurpashchim'].map((p) => (
-              <div key={p} className="card flex flex-col items-center p-4 text-center">
-                <MapPin size={18} className="text-primary-600" />
-                <p className="mt-2 text-sm font-semibold text-gray-800">{p} Province</p>
+              <div key={p} className="card about-province-card flex flex-col items-center p-4 text-center">
+                <MapPin size={18} className="about-province-icon" />
+                <p className="about-province-name mt-2 text-sm font-semibold">{p} Province</p>
               </div>
             ))}
           </div>
