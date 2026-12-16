@@ -40,12 +40,14 @@ export default function Profile() {
     <div className="space-y-8">
       <SectionHeading title="Profile & Addresses" />
 
-      <section className="card p-6">
-        <h2 className="flex items-center gap-2 font-semibold text-gray-900"><UserRound size={17} className="text-primary-700" /> Personal details</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3 text-sm">
-          <div><p className="text-xs uppercase text-gray-400">Name</p><p className="font-medium text-gray-800">{user?.name}</p></div>
-          <div><p className="text-xs uppercase text-gray-400">Email</p><p className="font-medium text-gray-800">{user?.email}</p></div>
-          <div><p className="text-xs uppercase text-gray-400">Phone</p><p className="font-medium text-gray-800">{user?.phone || 'Not set'}</p></div>
+      <section className="card profile-panel--mint p-6">
+        <h2 className="flex items-center gap-3 font-semibold text-gray-900">
+          <span className="profile-section-icon"><UserRound size={18} /></span> Personal details
+        </h2>
+        <div className="profile-details-grid mt-4 sm:grid-cols-3 text-sm">
+          <div className="profile-detail-card profile-detail-card--mint"><p className="text-xs font-semibold uppercase tracking-wide text-primary-700">Name</p><p className="mt-1 truncate font-semibold text-gray-800">{user?.name}</p></div>
+          <div className="profile-detail-card profile-detail-card--peach"><p className="text-xs font-semibold uppercase tracking-wide text-amber-800">Email</p><p className="mt-1 break-all font-semibold text-gray-800">{user?.email}</p></div>
+          <div className="profile-detail-card profile-detail-card--blue"><p className="text-xs font-semibold uppercase tracking-wide text-sky-800">Phone</p><p className="mt-1 font-semibold text-gray-800">{user?.phone || 'Not set'}</p></div>
         </div>
         <form
           onSubmit={(e) => { e.preventDefault(); setSaved(true); setTimeout(() => setSaved(false), 1500); }}
@@ -64,23 +66,29 @@ export default function Profile() {
         </form>
       </section>
 
-      <section className="card p-6">
+      <section className="card profile-panel--blue p-6">
         <div className="flex items-center justify-between">
-          <h2 className="flex items-center gap-2 font-semibold text-gray-900"><MapPin size={17} className="text-primary-700" /> Saved addresses</h2>
-          <button onClick={() => setAdding((s) => !s)} className="btn-secondary !py-2 text-sm"><Plus size={14} /> {adding ? 'Cancel' : 'Add address'}</button>
+          <h2 className="flex items-center gap-3 font-semibold text-gray-900">
+            <span className="profile-section-icon"><MapPin size={18} /></span> Saved addresses
+          </h2>
+          <button onClick={() => setAdding((s) => !s)} aria-expanded={adding}
+            aria-controls={adding ? 'profile-address-form' : undefined}
+            className="btn-secondary !py-2 text-sm"><Plus size={14} /> {adding ? 'Cancel' : 'Add address'}</button>
         </div>
 
         <div className="mt-4 space-y-3">
           {addresses.map((a) => (
-            <div key={a.id} className={`flex items-start justify-between gap-3 rounded-xl border p-4 ${a.isDefault ? 'border-primary-500 bg-primary-50' : 'border-gray-200'}`}>
+            <div key={a.id} className={`profile-address-card flex items-start justify-between gap-3 p-4 ${a.isDefault ? 'profile-address-card--default' : ''}`}>
               <div className="text-sm">
                 <p className="font-semibold text-gray-900">{a.label} · {a.fullName} {a.isDefault && <span className="badge ml-1 bg-primary-100 text-primary-800"><Star size={10} /> Default</span>}</p>
                 <p className="text-gray-600">{a.street ? `${a.street}, ` : ''}{a.municipality}, Ward {a.ward}, {a.district}, {a.province}</p>
                 <p className="text-gray-400">Phone: {a.phone}</p>
               </div>
               <div className="flex shrink-0 gap-2">
-                {!a.isDefault && <button onClick={() => makeDefault(a.id)} className="text-xs font-medium text-primary-700 hover:underline">Make default</button>}
-                <button onClick={() => remove(a.id)} aria-label="Delete address" className="text-gray-400 hover:text-red-600"><Trash2 size={15} /></button>
+                {!a.isDefault && <button onClick={() => makeDefault(a.id)}
+                  className="rounded-full border border-primary-200 bg-white px-3 py-1.5 text-xs font-semibold text-primary-700 hover:border-primary-400 hover:bg-primary-50">Make default</button>}
+                <button onClick={() => remove(a.id)} aria-label={`Delete ${a.label} address`}
+                  className="profile-delete-button"><Trash2 size={15} /></button>
               </div>
             </div>
           ))}
@@ -88,7 +96,7 @@ export default function Profile() {
         </div>
 
         {adding && (
-          <form onSubmit={addAddress} className="mt-4 space-y-4 rounded-xl bg-gray-50 p-4">
+          <form onSubmit={addAddress} id="profile-address-form" className="profile-address-form mt-4 space-y-4 p-4">
             <div className="grid gap-4 sm:grid-cols-4">
               <div><label className="label" htmlFor="nal">Label</label><input id="nal" className="input" value={draft.label} onChange={(e) => setDraft({ ...draft, label: e.target.value })} /></div>
               <div><label className="label" htmlFor="nan">Full name</label><input id="nan" required className="input" value={draft.fullName} onChange={(e) => setDraft({ ...draft, fullName: e.target.value })} /></div>

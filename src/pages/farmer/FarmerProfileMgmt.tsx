@@ -18,8 +18,8 @@ export default function FarmerProfileMgmt() {
   return (
     <div className="max-w-2xl">
       <SectionHeading title="Farm Profile" subtitle="This information is shown to customers on your farm page." />
-      <form onSubmit={submit} className="card space-y-4 p-6">
-        <p className="flex items-center gap-2 rounded-xl bg-primary-50 px-4 py-3 text-sm text-primary-800">
+      <form onSubmit={submit} className="card profile-farm-card space-y-4 p-6">
+        <p className="profile-verified-callout flex items-center gap-2 rounded-xl px-4 py-3 text-sm">
           <BadgeCheck size={15} /> Farm verified – customers see the verified badge.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
