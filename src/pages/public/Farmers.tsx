@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { MapPin, BadgeCheck, Search, Star } from 'lucide-react';
 import { farmerApi } from '@/services/api';
 import type { FarmerProfile } from '@/types';
@@ -9,7 +9,6 @@ import { RatingStars, SectionHeading, Spinner } from '@/components/ui/Shared';
 export default function Farmers() {
   const [farmers, setFarmers] = useState<FarmerProfile[] | null>(null);
   const [params, setParams] = useSearchParams();
-  const navigate = useNavigate();
   const province = params.get('province') ?? '';
   const q = params.get('q') ?? '';
 
@@ -53,7 +52,7 @@ export default function Farmers() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((f) => (
             <div key={f.id} className="card overflow-hidden transition hover:-translate-y-1 hover:shadow-card-hover">
-              <button onClick={() => navigate(`/farmer/${f.id}`)} className="block w-full text-left">
+              <Link to={`/farmer/${f.id}`} className="block text-left">
                 <div className="aspect-[16/9] overflow-hidden bg-primary-50">
                   <img src={f.avatarUrl} alt={f.farmName} loading="lazy" className="h-full w-full object-cover" />
                 </div>
@@ -75,7 +74,7 @@ export default function Farmers() {
                     <Star size={0} className="hidden" />
                   </div>
                 </div>
-              </button>
+              </Link>
               <div className="border-t border-primary-50 p-4">
                 <Link to={`/farmer/${f.id}`} className="btn-secondary w-full !py-2 text-sm">Visit farm page</Link>
               </div>

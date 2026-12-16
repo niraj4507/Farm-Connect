@@ -76,6 +76,8 @@ export default function Navbar() {
           <button
             onClick={() => setSearchOpen((s) => !s)}
             aria-label="Search products"
+            aria-expanded={searchOpen}
+            aria-controls="site-search-panel"
             className="nav-icon-button max-[360px]:hidden"
           >
             {searchOpen ? <X size={20} /> : <Search size={20} />}
@@ -90,7 +92,7 @@ export default function Navbar() {
             )}
           </Link>
           {notificationsPath && (
-            <Link to={notificationsPath} aria-label="Notifications" className="nav-icon-button relative hidden sm:inline-flex">
+            <Link to={notificationsPath} aria-label="Notifications" className="nav-icon-button nav-notification-button relative hidden sm:inline-flex">
               <Bell size={18} />
               <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-accent" />
             </Link>
@@ -103,7 +105,9 @@ export default function Navbar() {
                 </span>
                 <span className="hidden xl:inline">Dashboard</span>
               </Link>
-              <button onClick={logout} className="hidden text-sm font-medium text-gray-500 hover:text-red-600 xl:inline">Logout</button>
+              <span className="hidden xl:inline-flex">
+                <button onClick={logout} className="button-quiet-danger text-sm">Logout</button>
+              </span>
             </div>
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
@@ -112,6 +116,8 @@ export default function Navbar() {
             </div>
           )}
           <button onClick={() => setOpen((o) => !o)} aria-label="Menu"
+            aria-expanded={open}
+            aria-controls="mobile-nav-panel"
             className="nav-icon-button lg:hidden">
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -120,7 +126,7 @@ export default function Navbar() {
       </div>
 
       {searchOpen && (
-        <form onSubmit={doSearch} className="nav-search-panel">
+        <form id="site-search-panel" onSubmit={doSearch} className="nav-search-panel">
           <div className="container-app flex items-center gap-2 py-3">
             <Search size={18} className="text-gray-400" />
             <input
@@ -134,7 +140,7 @@ export default function Navbar() {
       )}
 
       {open && (
-        <div className="nav-mobile-panel lg:hidden">
+        <div id="mobile-nav-panel" className="nav-mobile-panel lg:hidden">
           <nav className="container-app flex flex-col py-3">
             {PUBLIC_LINKS.map((l) => (
               <NavLink key={l.to} to={l.to} onClick={() => setOpen(false)}

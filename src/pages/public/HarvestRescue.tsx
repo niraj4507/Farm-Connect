@@ -41,7 +41,7 @@ export default function HarvestRescue() {
             ['Separate seller groups', 'Items from different farms are grouped and delivered per farm.'],
             ['Traceable outcomes', 'Unsold quantities stay traceable; expired listings stop selling.'],
           ].map(([t, b]) => (
-            <div key={t} className="rounded-xl bg-white/10 p-4 backdrop-blur">
+            <div key={t} className="rescue-metric rounded-xl bg-white/10 p-4 backdrop-blur">
               <p className="text-sm font-semibold text-white">{t}</p>
               <p className="mt-1 text-xs text-primary-100">{b}</p>
             </div>

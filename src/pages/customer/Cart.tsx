@@ -54,15 +54,15 @@ export default function Cart() {
                       <p className="text-xs text-gray-500">{fmtNpr(item.price)} per {item.unit}</p>
                       {item.surplus && <span className="badge mt-1 bg-accent/20 text-yellow-800">Harvest Rescue</span>}
                       <div className="mt-2 flex items-center gap-3">
-                        <div className="flex items-center rounded-lg border border-gray-300 bg-white">
+                        <div className="quantity-stepper">
                           <button onClick={() => updateQuantity(item.productId, item.quantity - 1)}
-                            aria-label="Decrease" className="p-1.5 text-gray-600 hover:text-primary-700"><Minus size={14} /></button>
+                            aria-label={`Decrease ${item.name} quantity`} className="quantity-stepper-button"><Minus size={14} /></button>
                           <span className="w-8 text-center text-sm font-semibold">{item.quantity}</span>
                           <button onClick={() => updateQuantity(item.productId, item.quantity + 1)}
-                            aria-label="Increase" className="p-1.5 text-gray-600 hover:text-primary-700"><Plus size={14} /></button>
+                            aria-label={`Increase ${item.name} quantity`} className="quantity-stepper-button"><Plus size={14} /></button>
                         </div>
                         <button onClick={() => removeFromCart(item.productId)}
-                          className="flex items-center gap-1 text-xs text-gray-400 hover:text-red-600">
+                          className="button-quiet-danger text-xs">
                           <Trash2 size={13} /> Remove
                         </button>
                       </div>
@@ -73,7 +73,7 @@ export default function Cart() {
               </div>
             </div>
           ))}
-          <button onClick={clearCart} className="text-sm text-gray-400 hover:text-red-600">Clear entire cart</button>
+          <button onClick={clearCart} className="button-quiet-danger text-sm">Clear entire cart</button>
         </div>
 
         <div className="lg:col-span-1">

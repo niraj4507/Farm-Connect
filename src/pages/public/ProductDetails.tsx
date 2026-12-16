@@ -62,10 +62,9 @@ export default function ProductDetails() {
           {product.images.length > 1 && (
             <div className="mt-3 flex gap-3">
               {product.images.map((img, i) => (
-                <button key={i} onClick={() => setActiveImg(i)}
-                  className={`h-20 w-24 overflow-hidden rounded-xl border-2 transition ${
-                    i === activeImg ? 'border-primary-700' : 'border-transparent opacity-70 hover:opacity-100'
-                  }`}>
+                <button key={i} type="button" onClick={() => setActiveImg(i)}
+                  aria-label={`Show product image ${i + 1}`} aria-pressed={i === activeImg}
+                  className="media-thumbnail h-20 w-24">
                   <img src={img} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
@@ -90,7 +89,7 @@ export default function ProductDetails() {
           </p>
           <p className="mt-4 leading-relaxed text-gray-600">{product.description}</p>
 
-          <dl className="mt-6 grid grid-cols-2 gap-4 rounded-2xl bg-white p-5 shadow-card sm:grid-cols-2">
+          <dl className="card mt-6 grid grid-cols-2 gap-4 p-5 sm:grid-cols-2">
             {[
               ['Available', `${product.stock.toLocaleString('en-IN')} ${product.unit}${product.stock === 1 ? '' : 's'}`],
               ['Category', product.category.charAt(0).toUpperCase() + product.category.slice(1)],
@@ -122,12 +121,12 @@ export default function ProductDetails() {
 
           {/* Actions */}
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <div className="flex items-center rounded-xl border border-gray-300 bg-white">
+            <div className="quantity-stepper">
               <button onClick={() => setQty((v) => Math.max(1, v - 1))} aria-label="Decrease quantity"
-                className="p-3 text-gray-600 hover:text-primary-700"><Minus size={16} /></button>
+                className="quantity-stepper-button"><Minus size={16} /></button>
               <span className="w-10 text-center font-semibold">{qty}</span>
               <button onClick={() => setQty((v) => Math.min(product.stock, v + 1))} aria-label="Increase quantity"
-                className="p-3 text-gray-600 hover:text-primary-700"><Plus size={16} /></button>
+                className="quantity-stepper-button"><Plus size={16} /></button>
             </div>
             <button disabled={outOfStock} onClick={() => addToCart(product, qty)} className="btn-primary flex-1">
               <ShoppingCart size={17} /> Add to Cart
@@ -135,8 +134,8 @@ export default function ProductDetails() {
             <button disabled={outOfStock}
               onClick={() => { addToCart(product, qty); navigate('/checkout'); }}
               className="btn-accent flex-1"><Zap size={16} /> Buy Now</button>
-            <button onClick={() => toggleWishlist(product.id)} aria-label="Toggle wishlist"
-              className="rounded-xl border border-gray-300 bg-white p-3 hover:border-red-300">
+            <button onClick={() => toggleWishlist(product.id)} aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
+              aria-pressed={wished} className="icon-action-button icon-action-button--favorite">
               <Heart size={18} className={wished ? 'fill-red-500 text-red-500' : 'text-gray-500'} />
             </button>
           </div>

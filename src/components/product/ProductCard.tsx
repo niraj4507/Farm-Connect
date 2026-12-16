@@ -25,7 +25,8 @@ export default function ProductCard({ product, compact = false }: { product: Pro
       <button
         onClick={() => toggleWishlist(product.id)}
         aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
-        className="absolute right-2.5 top-2.5 rounded-full bg-white/90 p-2 shadow transition hover:scale-110"
+        aria-pressed={wished}
+        className="icon-action-button icon-action-button--favorite absolute right-2.5 top-2.5"
       >
         <Heart size={16} className={wished ? 'fill-red-500 text-red-500' : 'text-gray-500'} />
       </button>
@@ -53,7 +54,7 @@ export default function ProductCard({ product, compact = false }: { product: Pro
             disabled={outOfStock}
             onClick={() => addToCart(product)}
             aria-label={`Add ${product.name} to cart`}
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-700 text-white transition hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-40"
+            className="icon-action-button icon-action-button--primary disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ShoppingCart size={16} />
           </button>

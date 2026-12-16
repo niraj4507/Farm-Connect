@@ -31,7 +31,7 @@ export default function DashboardLayout({ nav, role }: { nav: NavItem[]; role: s
           {nav.map((item) => (
             <NavLink key={item.to} to={item.to}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+            `dashboard-nav-link flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                   isActive ? 'bg-primary-700 text-white shadow' : 'text-gray-600 hover:bg-primary-50 hover:text-primary-800'
                 }`
               }>
@@ -51,21 +51,21 @@ export default function DashboardLayout({ nav, role }: { nav: NavItem[]; role: s
             </div>
           </div>
           <button onClick={() => { logout(); navigate('/'); }}
-            className="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-red-50 hover:text-red-600">
+            className="button-quiet-danger w-full justify-start">
             <LogOut size={18} /> Sign out
           </button>
         </div>
       </aside>
 
       <div className="flex min-h-screen w-full flex-col lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-primary-100 bg-white/95 px-4 backdrop-blur lg:px-8">
+        <header className="dashboard-header sticky top-0 z-20 flex h-16 items-center justify-between border-b border-primary-100 bg-white/95 px-4 backdrop-blur lg:px-8">
           <div className="lg:hidden"><Logo /></div>
           <div className="ml-auto flex items-center gap-3">
-            <NavLink to="/" className="hidden items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 sm:flex">
+            <NavLink to="/" className="dashboard-market-link hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-gray-600 sm:flex">
               <LayoutDashboard size={16} /> View marketplace
             </NavLink>
             <button onClick={() => { logout(); navigate('/'); }}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-600 hover:bg-red-50 hover:text-red-600 lg:hidden">
+              className="button-quiet-danger lg:hidden">
               <LogOut size={16} /> Logout
             </button>
           </div>
@@ -76,7 +76,7 @@ export default function DashboardLayout({ nav, role }: { nav: NavItem[]; role: s
             {nav.map((item) => (
               <NavLink key={item.to} to={item.to}
                 className={({ isActive }) =>
-                  `flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium ${
+                  `dashboard-nav-link flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium ${
                     isActive ? 'bg-primary-700 text-white' : 'bg-gray-50 text-gray-600'
                   }`
                 }>

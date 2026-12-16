@@ -28,12 +28,12 @@ export default function AdminSettings() {
           </div>
         </div>
         <label className="flex items-center gap-3 text-sm text-gray-700">
-          <input type="checkbox" checked={settings.codEnabled} className="h-4 w-4 rounded border-gray-300 text-primary-700"
+          <input type="checkbox" role="switch" checked={settings.codEnabled} className="settings-toggle"
             onChange={(e) => setSettings({ ...settings, codEnabled: e.target.checked })} />
           Enable Cash on Delivery
         </label>
         <label className="flex items-center gap-3 text-sm text-gray-700">
-          <input type="checkbox" checked={settings.rescueNotifications} className="h-4 w-4 rounded border-gray-300 text-primary-700"
+          <input type="checkbox" role="switch" checked={settings.rescueNotifications} className="settings-toggle"
             onChange={(e) => setSettings({ ...settings, rescueNotifications: e.target.checked })} />
           Notify customers about nearby Harvest Rescue deals
         </label>

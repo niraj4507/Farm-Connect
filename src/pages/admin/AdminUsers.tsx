@@ -22,12 +22,11 @@ export default function AdminUsers() {
     <div>
       <SectionHeading title="User Management" subtitle="Suspend, activate and monitor platform accounts." />
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <div className="flex gap-1 rounded-xl bg-white p-1 shadow-card">
+        <div className="filter-toggle-group" role="group" aria-label="Filter users by role">
           {TABS.map((t) => (
             <button key={t.id} onClick={() => setTab(t.id)}
-              className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition ${
-                tab === t.id ? 'bg-primary-700 text-white' : 'text-gray-600 hover:bg-primary-50'
-              }`}>
+              aria-pressed={tab === t.id}
+              className="filter-toggle flex items-center gap-1.5">
               <t.icon size={14} /> {t.label}
             </button>
           ))}
@@ -67,7 +66,7 @@ export default function AdminUsers() {
                   </span>
                 </td>
                 <td className="p-4">
-                  <button className={`text-xs font-semibold ${r.status === 'suspended' ? 'text-primary-700 hover:underline' : 'text-red-600 hover:underline'}`}>
+                  <button className={r.status === 'suspended' ? 'button-quiet-success text-xs' : 'button-quiet-danger text-xs'}>
                     {r.status === 'suspended' ? 'Activate' : 'Suspend'}
                   </button>
                 </td>

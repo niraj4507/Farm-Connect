@@ -113,7 +113,7 @@ export default function FarmerProducts() {
                   <td className="p-4 font-semibold text-primary-800">{fmtNpr(p.price)}/{p.unit}</td>
                   <td className="p-4">{p.stock} {p.unit}s</td>
                   <td className="p-4"><Badge status={p.status === 'approved' ? 'delivered' : p.status === 'pending' ? 'preparing' : 'cancelled'} /></td>
-                  <td className="p-4"><button onClick={() => startEdit(p)} className="text-primary-700 hover:text-primary-900" aria-label={`Edit ${p.name}`}><Pencil size={15} /></button></td>
+                  <td className="p-4"><button onClick={() => startEdit(p)} className="icon-action-button" aria-label={`Edit ${p.name}`}><Pencil size={15} /></button></td>
                 </tr>
               ))}
             </tbody>

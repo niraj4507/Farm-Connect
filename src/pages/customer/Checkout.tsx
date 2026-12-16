@@ -119,10 +119,8 @@ export default function Checkout() {
             <h2 className="font-semibold text-gray-900">1. Delivery address</h2>
             <div className="mt-4 space-y-3">
               {addresses.map((a) => (
-                <label key={a.id}
-                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
-                    selectedId === a.id ? 'border-primary-600 bg-primary-50' : 'border-gray-200 hover:border-primary-300'
-                  }`}>
+                <label key={a.id} data-selected={selectedId === a.id}
+                  className="choice-card flex cursor-pointer items-start gap-3 rounded-2xl border p-4">
                   <input type="radio" name="address" checked={selectedId === a.id} onChange={() => setSelectedId(a.id)}
                     className="mt-1 h-4 w-4 text-primary-700" />
                   <div className="text-sm">
@@ -134,13 +132,14 @@ export default function Checkout() {
                   </div>
                 </label>
               ))}
-              <button type="button" onClick={() => setAddingNew((s) => !s)} className="btn-secondary !py-2 text-sm">
+              <button type="button" onClick={() => setAddingNew((s) => !s)} aria-expanded={addingNew}
+                aria-controls="checkout-address-form" className="btn-secondary !py-2 text-sm">
                 {addingNew ? 'Cancel' : '+ Add new address'}
               </button>
             </div>
 
             {addingNew && (
-              <form onSubmit={saveNewAddress} className="mt-4 space-y-4 rounded-xl bg-gray-50 p-4">
+              <form id="checkout-address-form" onSubmit={saveNewAddress} className="checkout-address-form mt-4 space-y-4">
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
                     <label className="label" htmlFor="alabel">Label</label>
@@ -204,10 +203,8 @@ export default function Checkout() {
             <h2 className="font-semibold text-gray-900">2. Payment method</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {PAYMENTS.map((p) => (
-                <label key={p.id}
-                  className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition ${
-                    payment === p.id ? 'border-primary-600 bg-primary-50' : 'border-gray-200 hover:border-primary-300'
-                  }`}>
+                <label key={p.id} data-selected={payment === p.id}
+                  className="choice-card flex cursor-pointer items-center gap-3 rounded-2xl border p-4">
                   <input type="radio" name="payment" checked={payment === p.id} onChange={() => setPayment(p.id)} className="h-4 w-4 text-primary-700" />
                   <p.icon size={20} className="text-primary-700" />
                   <div>

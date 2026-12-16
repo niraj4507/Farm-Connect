@@ -128,7 +128,7 @@ export default function Home() {
       <section className="container-app relative z-10 -mt-6 pb-2">
         <div className="grid gap-3 rounded-3xl border border-primary-100 bg-white/95 p-3 shadow-card backdrop-blur sm:grid-cols-3 sm:p-4">
           {HERO_PROMISES.map(([Icon, title, body]) => (
-            <div key={title} className="flex items-start gap-3 rounded-2xl p-3 transition hover:bg-primary-50">
+            <div key={title} className="home-proof-card flex items-start gap-3 rounded-2xl p-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-700">
                 <Icon size={19} />
               </span>
@@ -208,7 +208,7 @@ export default function Home() {
                   const pct = Math.round((1 - s.discountedPrice / s.originalPrice) * 100);
                   return (
                     <Link key={s.id} to="/harvest-rescue"
-                      className="flex items-center gap-4 rounded-2xl bg-white/10 p-3 backdrop-blur transition hover:bg-white/20">
+                      className="rescue-preview-card flex items-center gap-4 rounded-2xl bg-white/10 p-3 backdrop-blur hover:bg-white/20">
                       <img src={s.images[0]} alt={s.productName} className="h-14 w-14 rounded-xl object-cover" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold text-white">{s.productName}</p>
@@ -290,7 +290,7 @@ export default function Home() {
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_FARMCONNECT.map(([Icon, title, body]) => (
-              <div key={title} className="rounded-2xl bg-white/5 p-6 backdrop-blur">
+              <div key={title} className="home-why-card rounded-2xl bg-white/5 p-6 backdrop-blur">
                 <Icon size={26} className="text-accent" />
                 <h3 className="mt-3 font-semibold">{title}</h3>
                 <p className="mt-1.5 text-sm text-primary-200">{body}</p>
@@ -326,7 +326,7 @@ export default function Home() {
 
       {/* Farmer CTA */}
       <section className="container-app pb-14">
-        <div className="grid items-center gap-8 overflow-hidden rounded-3xl bg-white shadow-card lg:grid-cols-2">
+        <div className="home-farmer-cta grid items-center gap-8 overflow-hidden bg-white lg:grid-cols-2">
           <img src={HERO_IMAGES.cta} alt="Nepali farmer planting rice" className="h-full max-h-80 w-full object-cover" />
           <div className="p-8 sm:p-12">
             <span className="badge bg-primary-100 text-primary-800"><Users size={13} /> For Farmers</span>

@@ -31,7 +31,8 @@ export default function AdminCategories() {
                   <p className="text-sm font-semibold text-gray-800">{c.name}</p>
                   <p className="text-xs text-gray-400">{c.description}</p>
                 </div>
-                <button onClick={() => { setEditId(c.id); setDraft(c.name); }} aria-label={`Rename ${c.name}`} className="text-primary-700 hover:text-primary-900">
+                <button onClick={() => { setEditId(c.id); setDraft(c.name); }} aria-label={`Rename ${c.name}`}
+                  className="icon-action-button">
                   <Pencil size={15} />
                 </button>
               </>

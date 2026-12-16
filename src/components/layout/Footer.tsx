@@ -22,7 +22,7 @@ export default function Footer() {
           <div className="mt-5 flex gap-3">
             {[Facebook, Instagram, Twitter].map((Icon, i) => (
               <a key={i} href="#" aria-label="Social link"
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 transition hover:bg-white/20">
+                className="footer-social-link flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 transition hover:bg-white/20">
                 <Icon size={16} />
               </a>
             ))}

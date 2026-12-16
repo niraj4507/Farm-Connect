@@ -86,7 +86,7 @@ export default function Profile() {
               </div>
               <div className="flex shrink-0 gap-2">
                 {!a.isDefault && <button onClick={() => makeDefault(a.id)}
-                  className="rounded-full border border-primary-200 bg-white px-3 py-1.5 text-xs font-semibold text-primary-700 hover:border-primary-400 hover:bg-primary-50">Make default</button>}
+                  className="btn-secondary !min-h-9 !rounded-xl !px-3 !py-1.5 text-xs">Make default</button>}
                 <button onClick={() => remove(a.id)} aria-label={`Delete ${a.label} address`}
                   className="profile-delete-button"><Trash2 size={15} /></button>
               </div>

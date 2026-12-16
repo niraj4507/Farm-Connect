@@ -35,12 +35,11 @@ export default function CustomerOrders() {
       <SectionHeading title="My Orders" subtitle="Track deliveries, review purchases, and reorder favourites." />
 
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex gap-1 rounded-xl bg-white p-1 shadow-card">
+        <div className="filter-toggle-group" role="group" aria-label="Filter orders">
           {FILTERS.map((f) => (
             <button key={f.id} onClick={() => setFilter(f.id)}
-              className={`rounded-lg px-4 py-1.5 text-sm font-medium transition ${
-                filter === f.id ? 'bg-primary-700 text-white' : 'text-gray-600 hover:bg-primary-50'
-              }`}>
+              aria-pressed={filter === f.id}
+              className="filter-toggle">
               {f.label}
             </button>
           ))}

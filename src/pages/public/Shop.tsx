@@ -127,7 +127,8 @@ export default function Shop() {
         </aside>
         <div className="min-w-0 flex-1">
           <div className="mb-5 flex items-center justify-between gap-3">
-            <button onClick={() => setShowFilters(true)} className="btn-secondary !py-2 text-sm lg:hidden">
+            <button onClick={() => setShowFilters(true)} aria-expanded={showFilters}
+              aria-controls="mobile-shop-filters" className="btn-secondary !py-2 text-sm lg:hidden">
               <SlidersHorizontal size={14} /> Filters
             </button>
             <select value={sort} onChange={(e) => set('sort', e.target.value)} className="input !w-auto text-sm">
@@ -152,13 +153,12 @@ export default function Shop() {
           )}
 
           {pages > 1 && (
-            <div className="mt-10 flex items-center justify-center gap-2">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
               <button disabled={page === 1} onClick={() => setPage(page - 1)} className="btn-secondary !px-3 !py-2 text-sm">Prev</button>
               {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
                 <button key={n} onClick={() => setPage(n)}
-                  className={`h-9 w-9 rounded-lg text-sm font-semibold transition ${
-                    n === page ? 'bg-primary-700 text-white' : 'bg-white text-gray-600 hover:bg-primary-50'
-                  }`}>
+                  aria-current={n === page ? 'page' : undefined}
+                  className="pagination-button">
                   {n}
                 </button>
               ))}
@@ -171,10 +171,10 @@ export default function Shop() {
       {showFilters && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/40" onClick={() => setShowFilters(false)} />
-          <div className="absolute inset-y-0 right-0 w-80 max-w-full overflow-y-auto bg-white p-5">
+          <div id="mobile-shop-filters" className="absolute inset-y-0 right-0 w-80 max-w-full overflow-y-auto border-l border-primary-100 bg-white p-5 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
               <p className="font-semibold text-gray-900">Filters</p>
-              <button onClick={() => setShowFilters(false)} className="text-sm text-gray-500">Close</button>
+              <button onClick={() => setShowFilters(false)} className="btn-secondary !min-h-9 !px-3 !py-1 text-xs">Close</button>
             </div>
             {filterPanel}
             <button onClick={() => setShowFilters(false)} className="btn-primary mt-5 w-full">Show results</button>

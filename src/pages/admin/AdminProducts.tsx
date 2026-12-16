@@ -17,12 +17,11 @@ export default function AdminProducts() {
   return (
     <div>
       <SectionHeading title="Product Approvals" subtitle="Review new listings before they go live on the marketplace." />
-      <div className="mb-4 flex gap-1 rounded-xl bg-white p-1 shadow-card w-fit">
+      <div className="filter-toggle-group mb-4" role="group" aria-label="Filter product approvals">
         {(['pending', 'all'] as const).map((t) => (
           <button key={t} onClick={() => setTab(t)}
-            className={`rounded-lg px-4 py-1.5 text-sm font-medium capitalize transition ${
-              tab === t ? 'bg-primary-700 text-white' : 'text-gray-600 hover:bg-primary-50'
-            }`}>
+            aria-pressed={tab === t}
+            className="filter-toggle capitalize">
             {t} {t === 'pending' && `(${queue.length})`}
           </button>
         ))}
