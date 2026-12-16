@@ -1,22 +1,22 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Bike, Eye, EyeOff, Leaf, LockKeyhole, LogIn, ShieldCheck, ShoppingBasket, Sprout, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, Bike, Eye, EyeOff, Leaf, LockKeyhole, LogIn, ShoppingBasket, Sprout, ArrowUpRight } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { Logo } from '@/components/layout/Navbar';
 import { HERO_IMAGES } from '@/data/seed';
 import type { Role } from '@/types';
 
-const DEMO_ACCOUNTS: { email: string; label: string; description: string; role: Role; tone: string; icon: typeof ShoppingBasket }[] = [
+type PublicRole = Exclude<Role, 'admin'>;
+
+const DEMO_ACCOUNTS: { email: string; label: string; description: string; role: PublicRole; tone: string; icon: typeof ShoppingBasket }[] = [
   { email: 'anjali@example.com', label: 'Customer', description: 'Explore the marketplace', role: 'customer', tone: 'customer', icon: ShoppingBasket },
   { email: 'farmer@farmconnect.com', label: 'Farmer', description: 'Manage a local farm', role: 'farmer', tone: 'farmer', icon: Sprout },
   { email: 'delivery@farmconnect.com', label: 'Delivery partner', description: 'View delivery assignments', role: 'delivery', tone: 'delivery', icon: Bike },
-  { email: 'admin@farmconnect.com', label: 'Administrator', description: 'Manage the marketplace', role: 'admin', tone: 'admin', icon: ShieldCheck },
 ];
 
-const ROLE_HOME: Record<Role, string> = {
+const ROLE_HOME: Record<PublicRole, string> = {
   customer: '/customer/dashboard',
   farmer: '/farmer/dashboard',
-  admin: '/admin/dashboard',
   delivery: '/delivery/dashboard',
 };
 
@@ -24,10 +24,6 @@ export default function Login() {
   const { login, logout, user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const isAdminLogin = location.pathname === '/admin/login';
-  const availableAccounts = isAdminLogin
-    ? DEMO_ACCOUNTS.filter((account) => account.role === 'admin')
-    : DEMO_ACCOUNTS.filter((account) => account.role !== 'admin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -41,14 +37,14 @@ export default function Login() {
     setBusy(true);
     try {
       const signedInUser = await login(overrideEmail ?? email, password || 'demo1234');
-      if (isAdminLogin && signedInUser.role !== 'admin') {
+      if (signedInUser.role === 'admin') {
         logout();
-        setError('This account does not have administrator access. Use an admin account to continue.');
+        setError('We could not sign you in with those details. Please check and try again.');
         return;
       }
 
       const from = (location.state as { from?: string } | null)?.from;
-      navigate(isAdminLogin ? ROLE_HOME.admin : overrideEmail ? ROLE_HOME[signedInUser.role] : from ?? ROLE_HOME[signedInUser.role], {
+      navigate(overrideEmail ? ROLE_HOME[signedInUser.role] : from ?? ROLE_HOME[signedInUser.role], {
         replace: true,
       });
     } catch (err) {
@@ -59,22 +55,16 @@ export default function Login() {
   };
 
   if (user) {
-    const wrongAdminAccount = isAdminLogin && user.role !== 'admin';
+    const userHome = user.role === 'admin' ? null : ROLE_HOME[user.role];
     return (
       <div className="container-app flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
         <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-100 text-primary-700">
-          {wrongAdminAccount ? <LockKeyhole size={24} /> : <ShieldCheck size={24} />}
+          {userHome ? <LogIn size={24} /> : <LockKeyhole size={24} />}
         </span>
-        <p className="mt-5 text-gray-600">
-          {wrongAdminAccount
-            ? `You are signed in as ${user.name}. Sign out to use an administrator account.`
-            : `You are already signed in as ${user.name}.`}
-        </p>
-        {wrongAdminAccount ? (
-          <button onClick={logout} className="btn-primary mt-5">Sign out</button>
-        ) : (
-          <Link to={ROLE_HOME[user.role]} className="btn-primary mt-5">Go to dashboard</Link>
-        )}
+        <p className="mt-5 text-gray-600">{userHome ? `You are already signed in as ${user.name}.` : 'Please sign out to continue with another account.'}</p>
+        {userHome
+          ? <Link to={userHome} className="btn-primary mt-5">Go to dashboard</Link>
+          : <button onClick={logout} className="btn-primary mt-5">Sign out</button>}
       </div>
     );
   }
@@ -83,23 +73,21 @@ export default function Login() {
     <section className="auth-page auth-page--login">
       <div className="container-app py-8 sm:py-12">
         <div className="auth-card mx-auto grid w-full max-w-6xl overflow-hidden rounded-[34px] bg-white shadow-2xl lg:grid-cols-[0.95fr_1.05fr]">
-          <aside className={`auth-story ${isAdminLogin ? 'auth-story--admin' : ''}`}>
+          <aside className="auth-story">
             <img src={HERO_IMAGES.hero} alt="" className="auth-story-image" />
             <div className="auth-story-overlay" />
             <div className="relative z-10 flex h-full flex-col justify-between p-6 text-white sm:p-9 lg:p-10">
               <div className="hidden lg:block"><Logo light /></div>
               <div className="mt-auto lg:mt-0">
                 <span className="auth-story-kicker">
-                  {isAdminLogin ? <ShieldCheck size={14} /> : <Leaf size={14} />}
-                  {isAdminLogin ? 'FarmConnect control room' : 'Good food, closer to home'}
+                  <Leaf size={14} />
+                  Good food, closer to home
                 </span>
                 <h2 className="mt-4 max-w-md font-display text-3xl font-bold leading-tight sm:text-4xl">
-                  {isAdminLogin ? 'The people and farms behind every order.' : 'Your local harvest is waiting.'}
+                  Your local harvest is waiting.
                 </h2>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-white/80 sm:text-base">
-                  {isAdminLogin
-                    ? 'Sign in to review farms, care for the marketplace and keep everything running smoothly.'
-                    : 'One account to find your favourite farms, follow seasonal picks and shop with confidence.'}
+                  One account to find your favourite farms, follow seasonal picks and shop with confidence.
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-2">
@@ -119,16 +107,14 @@ export default function Login() {
             </div>
 
             <span className="inline-flex items-center gap-2 rounded-full bg-primary-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary-800">
-              {isAdminLogin ? <ShieldCheck size={14} /> : <Leaf size={14} />}
-              {isAdminLogin ? 'Administrator access' : 'Welcome to FarmConnect'}
+              <Leaf size={14} />
+              Welcome to FarmConnect
             </span>
             <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-primary-950">
-              {isAdminLogin ? 'Admin sign in' : 'Welcome back'}
+              Welcome back
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-gray-500">
-              {isAdminLogin
-                ? 'Sign in with your administrator account to open the control panel.'
-                : 'Sign in to pick up where you left off and see what is fresh today.'}
+              Sign in to pick up where you left off and see what is fresh today.
             </p>
 
             <form onSubmit={doLogin} className="mt-7 space-y-4">
@@ -156,16 +142,14 @@ export default function Login() {
                     className="h-4 w-4 rounded border-gray-300 text-primary-700 focus:ring-primary-500" />
                   Remember me
                 </label>
-                {!isAdminLogin && (
-                  <Link to="/forgot-password" className="font-semibold text-primary-700 hover:text-primary-900 hover:underline">
-                    Forgot password?
-                  </Link>
-                )}
+                <Link to="/forgot-password" className="font-semibold text-primary-700 hover:text-primary-900 hover:underline">
+                  Forgot password?
+                </Link>
               </div>
               {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
               <button disabled={busy} className="btn-primary auth-submit w-full">
-                {isAdminLogin ? <ShieldCheck size={17} /> : <LogIn size={17} />}
-                {busy ? 'Signing in…' : isAdminLogin ? 'Continue to admin' : 'Sign in to FarmConnect'}
+                <LogIn size={17} />
+                {busy ? 'Signing in…' : 'Sign in to FarmConnect'}
               </button>
             </form>
 
@@ -178,7 +162,7 @@ export default function Login() {
                 <span className="rounded-full bg-primary-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-primary-800">Demo</span>
               </div>
               <div className="auth-demo-grid mt-3">
-                {availableAccounts.map((account) => (
+                {DEMO_ACCOUNTS.map((account) => (
                   <button key={account.email} type="button" onClick={() => doLogin(undefined, account.email)}
                     className={`auth-demo-account auth-demo-account--${account.tone}`} disabled={busy}
                     aria-label={`Sign in as demo ${account.label}: ${account.email}`}>
@@ -197,11 +181,7 @@ export default function Login() {
             </div>
 
             <div className="mt-6 border-t border-gray-100 pt-5 text-center text-sm text-gray-500">
-              {isAdminLogin ? (
-                <>Not an administrator? <Link to="/login" className="font-semibold text-primary-700 hover:underline">Go to regular sign in</Link></>
-              ) : (
-                <>New to FarmConnect? <Link to="/register" className="font-semibold text-primary-700 hover:underline">Create your account</Link></>
-              )}
+              New to FarmConnect? <Link to="/register" className="font-semibold text-primary-700 hover:underline">Create your account</Link>
             </div>
           </div>
         </div>

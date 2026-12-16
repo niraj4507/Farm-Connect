@@ -16,6 +16,7 @@ const HarvestRescue = lazy(() => import('@/pages/public/HarvestRescue'));
 const About = lazy(() => import('@/pages/public/About'));
 const Contact = lazy(() => import('@/pages/public/Contact'));
 const Login = lazy(() => import('@/pages/public/Login'));
+const AdminLogin = lazy(() => import('@/pages/admin/AdminLogin'));
 const Register = lazy(() => import('@/pages/public/Register'));
 const ForgotPassword = lazy(() => import('@/pages/public/ForgotPassword'));
 const Privacy = lazy(() => import('@/pages/public/Privacy'));
@@ -67,7 +68,7 @@ export default function App() {
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/login" element={<Login />} />
-                <Route path="/admin/login" element={<Login />} />
+                <Route path="/admin/login" element={<AdminLogin />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/forgot-password" element={<ForgotPassword />} />
                 <Route path="/privacy" element={<Privacy />} />
